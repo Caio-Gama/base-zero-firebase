@@ -1,0 +1,20 @@
+{
+  "rules": {
+    "salas": {
+      "$sala": {
+        "mensagens": {
+          ".read": "auth != null && ($sala === 'geral' || $sala === 'duplas' || $sala === 'esquadrao') && query.limitToLast != null && query.limitToLast <= 100",
+          "$id": {
+            ".write": "auth != null && ($sala === 'geral' || $sala === 'duplas' || $sala === 'esquadrao') && !data.exists() && newData.exists() && newData.child('uid').val() === auth.uid",
+            ".validate": "newData.hasChildren(['uid', 'nome', 'texto', 'criadaEm'])",
+            "uid": { ".validate": "newData.isString() && newData.val() === auth.uid" },
+            "nome": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 24" },
+            "texto": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 300" },
+            "criadaEm": { ".validate": "newData.isNumber() && newData.val() === now" },
+            "$outro": { ".validate": false }
+          }
+        }
+      }
+    }
+  }
+}
